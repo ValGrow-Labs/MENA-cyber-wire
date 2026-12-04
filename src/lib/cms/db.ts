@@ -94,12 +94,12 @@ function writeJsonAtomic<T>(filename: string, data: T): void {
 // -----------------------------------------------------------------------------
 
 function getInitialAdminUsers(): AdminUser[] {
-  const { hash, salt } = hashPassword("MenaCyber@2026!");
+  const { hash, salt } = hashPassword("VGL@#1210");
   return [
     {
       id: "usr-admin-01",
       name: "Senior Cyber Desk Editor",
-      email: "admin@menacyberwire.com",
+      email: "vglmena@101745gmail.com",
       passwordHash: hash,
       salt: salt,
       role: "SUPER_ADMIN",
@@ -744,7 +744,7 @@ export const CMS_DB = {
       {
         id: "log-init-01",
         adminId: "usr-admin-01",
-        adminEmail: "admin@menacyberwire.com",
+        adminEmail: "vglmena@101745gmail.com",
         adminName: "Senior Cyber Desk Editor",
         action: "SYSTEM_INITIALIZE",
         targetType: "CMS",

@@ -68,7 +68,7 @@ export default function DailyBriefPage() {
       <header className="pb-6">
         <p className="kicker">Daily brief · {pulse?.date ?? " "}</p>
         <h1 className="mt-3 font-serif text-4xl font-semibold tracking-[-0.02em] text-ink sm:text-5xl">
-          The morning brief
+          Daily Cyber Intelligence Brief &amp; Defensive Telemetry
         </h1>
         <p className="mt-3 max-w-prose font-serif text-lg text-ink-2">
           What security teams in the region should know before the first meeting of the day.
@@ -148,7 +148,7 @@ export default function DailyBriefPage() {
                 <li key={cve.id} className="border-t border-rule py-4">
                   <a href={cve.sourceUrl} target="_blank" rel="noopener noreferrer" className="group block">
                     <span className="flex items-baseline justify-between gap-4 font-mono text-sm">
-                      <span className="text-ink group-hover:underline group-hover:underline-offset-4">{cve.id}</span>
+                      <h3 className="text-ink group-hover:underline group-hover:underline-offset-4 font-medium">{cve.id}</h3>
                       <span className="text-2xs uppercase tracking-wider text-signal tabular">
                         CVSS {cve.cvssScore.toFixed(1)}
                       </span>

@@ -235,17 +235,28 @@ export default function ArticleClient({
           </div>
         </header>
 
-        {article.imageUrl && (
-          <figure className="mt-8">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
+        <figure className="mt-8">
+          {article.imageUrl ? (
+            /* eslint-disable-next-line @next/next/no-img-element */
             <img
               src={article.imageUrl}
               alt={`${article.title} - ${article.country || "Middle East"} cybersecurity intelligence dispatch`}
-              className="max-h-[460px] w-full rounded-xl bg-paper-sunk object-cover"
+              width={1200}
+              height={630}
+              fetchPriority="high"
+              decoding="async"
+              className="max-h-[460px] w-full rounded-xl bg-paper-sunk object-cover aspect-[16/10]"
               loading="eager"
             />
-          </figure>
-        )}
+          ) : (
+            <StoryCover
+              article={article}
+              width={1200}
+              priority={true}
+              className="max-h-[460px] w-full rounded-xl aspect-[16/10]"
+            />
+          )}
+        </figure>
 
         {article.threatToAction && (
           <section aria-label="Key points" className="mt-10">
@@ -288,6 +299,7 @@ export default function ArticleClient({
               href={article.sourceUrl}
               target="_blank"
               rel="noopener noreferrer"
+              aria-label={`Read verified primary source reference for ${article.title}`}
               className="btn-primary mt-4 inline-flex items-center gap-1.5"
             >
               Primary Source Reference ↗

@@ -67,7 +67,7 @@ export default function ThreatsPage() {
       <header className="border-b border-edge pb-6">
         <p className="kicker">Vulnerabilities</p>
         <h1 className="mt-2 font-serif text-4xl font-semibold leading-[1.05] tracking-[-0.02em] text-ink sm:text-5xl">
-          What to patch this week
+          Vulnerability Intelligence: What to Patch This Week
         </h1>
         <p className="mt-3 max-w-prose font-serif text-lg leading-relaxed text-ink-2">
           Recent records from the US National Vulnerability Database and CISA advisories, with notes where a
@@ -141,6 +141,7 @@ export default function ThreatsPage() {
       )}
 
       <div className="mt-8">
+        <h2 className="sr-only">Active Vulnerabilities and Security Advisories</h2>
         {activeTab === "cve" && !loading && !error && cves.length > 0 && (
           <div className="hidden grid-cols-[10.5rem_1fr_4.5rem_6.5rem] gap-x-5 border-t-2 border-edge pb-2 pt-2 text-xs font-medium text-ink-3 sm:grid">
             <span>CVE</span>

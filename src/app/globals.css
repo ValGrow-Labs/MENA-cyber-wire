@@ -63,12 +63,14 @@
     background: rgb(var(--paper));
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
+    overflow-x: hidden;
   }
 
   body {
     @apply bg-paper font-sans text-ink antialiased transition-colors duration-300;
     font-feature-settings: "ss01", "cv11";
     overflow-x: hidden;
+    overflow-wrap: break-word;
   }
 
   /* Headlines: bold, clean sans, as on major international news sites. */
@@ -80,6 +82,8 @@
     font-weight: 700;
     letter-spacing: -0.012em;
     text-wrap: balance;
+    overflow-wrap: break-word;
+    word-break: break-word;
   }
 
   p {

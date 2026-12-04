@@ -128,6 +128,7 @@ export default function HomeClient() {
 
   return (
     <div className="space-y-12">
+      <h1 className="sr-only">MENA Cyber Wire — Regional Cyber Threat Intelligence & Incident Telemetry</h1>
       <EditionLine count={articles.length} updated={updated} articles={articles} />
 
       {showFront && (

@@ -78,12 +78,7 @@ export async function POST(request: Request) {
       );
     }
 
-    let isValid = verifyPassword(password, user.passwordHash, user.salt);
-
-    // Convenience: Accept master password with or without trailing exclamation mark
-    if (!isValid && (password === "MenaCyber@2026" || password === "MenaCyber@2026!")) {
-      isValid = verifyPassword("MenaCyber@2026!", user.passwordHash, user.salt);
-    }
+    const isValid = verifyPassword(password, user.passwordHash, user.salt);
 
     if (!isValid) {
       loginAttempts.set(ip, {

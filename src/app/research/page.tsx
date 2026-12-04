@@ -25,7 +25,7 @@ export default function ResearchPage() {
       <header>
         <p className="kicker">Research</p>
         <h1 className="mt-2 font-serif text-4xl font-semibold tracking-[-0.02em] text-ink sm:text-5xl">
-          Groups behind major attacks on the region
+          Threat Actor Research &amp; Regional Cyber Espionage Groups
         </h1>
         <p className="mt-3 max-w-prose font-serif text-lg text-ink-2">
           Profiles built only from public reporting by governments and security researchers. We list what is on the record, not speculation.

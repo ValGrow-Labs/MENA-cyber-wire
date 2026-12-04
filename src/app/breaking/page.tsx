@@ -68,7 +68,7 @@ export default function BreakingPage() {
           <span className="h-1.5 w-1.5 animate-blink bg-signal" aria-hidden />
           The wire
         </p>
-        <h1 className="mt-3 font-serif text-4xl font-semibold tracking-[-0.02em] text-ink sm:text-5xl">Breaking</h1>
+        <h1 className="mt-3 font-serif text-4xl font-semibold tracking-[-0.02em] text-ink sm:text-5xl">Breaking Cybersecurity Incidents &amp; Wire</h1>
         <p className="mt-3 max-w-prose font-serif text-lg text-ink-2">
           Every story in chronological order, Riyadh time. Items are logged as public reporting appears and verified by our desk.
         </p>
@@ -89,7 +89,7 @@ export default function BreakingPage() {
             </h2>
           </div>
           {liveBreaking.map((item) => (
-            <div key={item.id} className="rounded border-l-4 border-signal bg-paper-raised p-4 shadow-sm">
+            <article key={item.id} className="rounded border-l-4 border-signal bg-paper-raised p-4 shadow-sm">
               <div className="flex items-center gap-2 font-mono text-2xs text-signal font-bold uppercase">
                 <span>{item.category}</span>
                 <span>&middot;</span>
@@ -100,7 +100,7 @@ export default function BreakingPage() {
               <h3 className="mt-1 font-serif text-lg font-semibold text-ink">{item.headline}</h3>
               {item.description && <p className="mt-1 text-sm text-ink-2 leading-relaxed">{item.description}</p>}
               <p className="mt-2 font-mono text-2xs text-ink-3">Reported by {item.source}</p>
-            </div>
+            </article>
           ))}
         </section>
       )}
@@ -118,7 +118,7 @@ export default function BreakingPage() {
               </div>
               <div className="divide-y divide-rule">
                 {group.items.map((article) => (
-                  <NewsCard key={article.id} article={article} />
+                  <NewsCard key={article.id} article={article} headingLevel="h3" />
                 ))}
               </div>
             </section>

@@ -79,6 +79,7 @@ function SearchPageContent() {
   return (
     <div className="space-y-10">
       <header>
+        <h1 className="sr-only">Search MENA Cybersecurity Intelligence, Advisories &amp; Threat Telemetry</h1>
         <p className="kicker">Search</p>
         <form
           role="search"
@@ -145,6 +146,7 @@ function SearchPageContent() {
 
       {queryParam && (
         <section aria-label="Results">
+          <h2 className="sr-only">Search Results for &ldquo;{queryParam}&rdquo;</h2>
           <div className="section-head items-end">
             <div role="tablist" aria-label="Result type" className="-mb-3 flex gap-5">
               {tabs.map((t) => (
@@ -191,7 +193,7 @@ function SearchPageContent() {
                   <div>
                     {activeTab === "all" && <p className="kicker mb-1 mt-4">Stories</p>}
                     <div className="border-b border-rule">
-                      {newsResults.map((a) => <NewsCard key={a.id} article={a} />)}
+                      {newsResults.map((a) => <NewsCard key={a.id} article={a} headingLevel="h3" />)}
                     </div>
                   </div>
                 )}
@@ -218,9 +220,27 @@ function SearchPageContent() {
   );
 }
 
+function SearchFallback() {
+  return (
+    <div className="space-y-10">
+      <header>
+        <h1 className="sr-only">Search MENA Cybersecurity Intelligence, Advisories &amp; Threat Telemetry</h1>
+        <p className="kicker">Search</p>
+        <div className="mt-3 border-b-2 border-edge pb-2">
+          <p className="font-serif text-4xl font-semibold tracking-[-0.02em] text-ink sm:text-5xl">Search the wire</p>
+        </div>
+        <p className="mt-3 max-w-prose font-serif text-lg text-ink-2">
+          Stories, CVE records and threat groups, by keyword, country or ID.
+        </p>
+      </header>
+      <LoadingSkeleton rows={4} />
+    </div>
+  );
+}
+
 export default function SearchPage() {
   return (
-    <Suspense fallback={<LoadingSkeleton />}>
+    <Suspense fallback={<SearchFallback />}>
       <SearchPageContent />
     </Suspense>
   );

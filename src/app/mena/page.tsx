@@ -104,7 +104,7 @@ function MenaWatchContent() {
       <header className="pb-6">
         <p className="kicker">Country desks</p>
         <h1 className="mt-3 font-serif text-4xl font-semibold tracking-[-0.02em] text-ink sm:text-5xl">
-          Thirteen countries, one region
+          MENA Sovereign Desks: Regional Cyber Telemetry &amp; CERT Directives
         </h1>
         <p className="mt-3 max-w-prose font-serif text-lg text-ink-2">
           National CERTs, exposed sectors and the latest reporting for each country we cover.
@@ -228,7 +228,7 @@ function MenaWatchContent() {
         {!loading && articles.length > 0 && (
           <div className="border-b border-rule">
             {articles.map((a) => (
-              <NewsCard key={a.id} article={a} />
+              <NewsCard key={a.id} article={a} headingLevel="h3" />
             ))}
           </div>
         )}

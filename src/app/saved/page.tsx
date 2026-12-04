@@ -58,7 +58,7 @@ export default function SavedPage() {
       <header className="flex flex-wrap items-end justify-between gap-6">
         <div>
           <p className="kicker">Saved</p>
-          <h1 className="mt-2 font-serif text-4xl font-semibold tracking-[-0.02em] text-ink sm:text-5xl">Your reading list</h1>
+          <h1 className="mt-2 font-serif text-4xl font-semibold tracking-[-0.02em] text-ink sm:text-5xl">Saved Intelligence &amp; Reading List</h1>
           <p className="mt-3 max-w-prose font-serif text-lg text-ink-2">
             Stories you saved. They stay in this browser only.
           </p>
