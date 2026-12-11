@@ -77,3 +77,15 @@ Direct integration with the National Vulnerability Database (NVD API 2.0) and CI
 - `http://localhost:3000/saved` — Personal Intelligence Vault
 - `http://localhost:3000/search` — Multi-vector Search
 - `http://localhost:3000/article/[id]` — Editorial Longform Reader
+
+---
+
+## 📰 Central CMS Articles
+
+Articles published for this site in the Central CMS (CMS slug `mena-cyberwire`) appear alongside the live feeds: `/api/news` merges them in by date, and each opens at `/article/cms-<slug>`.
+
+| Variable | Where | Meaning |
+| :--- | :--- | :--- |
+| `CENTRAL_CMS_URL` | Server only (`.env.local` or the host's environment) | The CMS address, e.g. `https://cms.example.com`. Unset turns CMS articles off and the site works as before. Never give it a `NEXT_PUBLIC_` name. |
+
+See `.env.example`. The CMS is read from the server with a 3-second timeout and a 60-second cache, so new articles show within a minute, and the site keeps working when the CMS is slow or down. The client (`src/lib/cms/cms-client.ts`) is copied unchanged from the Central CMS repo; the mapping lives in `src/lib/cms/cms-news.ts` and is tested by `npm test`.

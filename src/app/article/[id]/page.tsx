@@ -9,6 +9,7 @@ import { NewsArticle } from "@/types/news";
 import ThreatSeverityBadge from "@/components/shared/ThreatSeverityBadge";
 import VerificationBadge from "@/components/shared/VerificationBadge";
 import ThreatToActionPanel from "@/components/news/ThreatToActionPanel";
+import CmsArticleBody from "@/components/news/CmsArticleBody";
 import { LocalStore } from "@/lib/storage/local-store";
 
 interface ArticleComment {
@@ -64,8 +65,15 @@ export default function ArticleDetailPage() {
 
     fetch("/api/news")
       .then((res) => res.json())
-      .then((data) => {
-        const found = data.data?.find((a: NewsArticle) => a.id === id);
+      .then(async (data) => {
+        let found = data.data?.find((a: NewsArticle) => a.id === id);
+        // A Central CMS story that isn't in the list (it only holds the newest ones): ask for it by id.
+        if (!found && id.startsWith("cms-")) {
+          const one = await fetch(`/api/news?id=${encodeURIComponent(id)}`)
+            .then((res) => res.json())
+            .catch(() => null);
+          found = one?.data?.find((a: NewsArticle) => a.id === id);
+        }
         if (found) {
           setArticle(found);
           setIsSaved(LocalStore.isBookmarked(found.id));
@@ -167,6 +175,8 @@ export default function ArticleDetailPage() {
   });
 
   const paragraphs = article.content ? article.content.split("\n\n").filter((p) => p.trim()) : [];
+  // A Central CMS story that credits no outside publisher was published by this site: no "Read on" link.
+  const ownStory = article.id.startsWith("cms-") && !/^https?:\/\//i.test(article.sourceUrl);
 
   const actionBtn =
     "inline-flex items-center gap-1.5 text-xs font-medium text-ink-3 transition-colors hover:text-ink";
@@ -256,7 +266,9 @@ export default function ArticleDetailPage() {
         )}
 
         <div className="mt-10 max-w-prose space-y-6 font-serif text-[1.125rem] leading-[1.75] text-ink-2">
-          {paragraphs.length > 0 ? (
+          {article.blocks && article.blocks.length > 0 ? (
+            <CmsArticleBody blocks={article.blocks} />
+          ) : paragraphs.length > 0 ? (
             paragraphs.map((para, i) => (
               <p
                 key={i}
@@ -277,16 +289,18 @@ export default function ArticleDetailPage() {
         </div>
 
         {/* Source attribution */}
-        <aside className="mt-10 max-w-prose border-t-2 border-edge pt-4">
-          <p className="kicker">Source</p>
-          <p className="mt-2 text-[0.9375rem] leading-relaxed text-ink-2">
-            Originally reported by <span className="font-medium text-ink">{article.sourceName}</span>. Read the
-            primary source for full details, quotes and updates.
-          </p>
-          <a href={article.sourceUrl} target="_blank" rel="noopener noreferrer" className="btn-primary mt-4">
-            Read on {article.sourceName} ↗
-          </a>
-        </aside>
+        {!ownStory && (
+          <aside className="mt-10 max-w-prose border-t-2 border-edge pt-4">
+            <p className="kicker">Source</p>
+            <p className="mt-2 text-[0.9375rem] leading-relaxed text-ink-2">
+              Originally reported by <span className="font-medium text-ink">{article.sourceName}</span>. Read the
+              primary source for full details, quotes and updates.
+            </p>
+            <a href={article.sourceUrl} target="_blank" rel="noopener noreferrer" className="btn-primary mt-4">
+              Read on {article.sourceName} ↗
+            </a>
+          </aside>
+        )}
 
         {article.tags?.length > 0 && (
           <div className="mt-8 flex max-w-prose flex-wrap items-baseline gap-x-4 gap-y-2">

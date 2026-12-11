@@ -1,3 +1,5 @@
+import type { CmsBlock } from "@/lib/cms/cms-client";
+
 export type VerificationStatus = "SIGNAL" | "WATCH" | "UNVERIFIED";
 
 export type ThreatSeverity = "Critical" | "High" | "Medium" | "Low";
@@ -40,6 +42,8 @@ export interface NewsArticle {
   commentCount: number;
   readTime?: string;
   isDemo?: boolean;
+  /** Body of a Central CMS story (id "cms-<slug>"), rendered with React elements on the article page. */
+  blocks?: CmsBlock[];
 }
 
 export interface NewsFilterState {

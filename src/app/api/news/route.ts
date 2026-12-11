@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server";
 import { fetchGoogleNewsFeed } from "@/lib/rss/google-news";
+import { getCmsArticle, getCmsArticles, mergeCmsArticles } from "@/lib/cms/cms-news";
+import { assignUniqueImages } from "@/lib/media/category-images";
 import { NewsArticle } from "@/types/news";
 
 export const dynamic = "force-dynamic";
@@ -13,12 +15,22 @@ export async function GET(request: Request) {
     const severity = searchParams.get("severity")?.toLowerCase().trim() || "";
     const status = searchParams.get("status")?.toUpperCase().trim() || "";
     const sortBy = searchParams.get("sortBy") || "latest";
+    const id = searchParams.get("id")?.trim() || "";
 
-    // Fetch combined live RSS + verified curated intelligence
-    const allArticles = await fetchGoogleNewsFeed();
+    // Live RSS + curated desk pieces (cached 10 minutes), side by side with published Central CMS
+    // articles (cached 60 s by the CMS client, so new ones show within a minute). The CMS gives up
+    // after 3 s, and adds nothing when CENTRAL_CMS_URL is unset or the CMS is down.
+    const [feed, listed] = await Promise.all([fetchGoogleNewsFeed(), getCmsArticles()]);
+    // The article page asks by id for a CMS story that isn't in the list.
+    const extra = id && !listed.some((a) => a.id === id) ? await getCmsArticle(id) : null;
+    const cms = extra ? [...listed, extra] : listed;
+    // CMS stories rarely have a photo: they get illustrative photos the same way wire stories do.
+    const allArticles = cms.length > 0 ? assignUniqueImages(mergeCmsArticles(feed, cms)) : feed;
 
     // Filter
     let filtered = allArticles.filter((article: NewsArticle) => {
+      if (id && article.id !== id) return false;
+
       if (search) {
         const matchesTitle = article.title.toLowerCase().includes(search);
         const matchesDesc = article.description.toLowerCase().includes(search);
