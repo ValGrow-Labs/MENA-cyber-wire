@@ -3,6 +3,7 @@ import { fetchGoogleNewsFeed } from "@/lib/rss/google-news";
 import { NewsArticle } from "@/types/news";
 import { CMS_DB } from "@/lib/cms/db";
 import { CMSArticle } from "@/types/cms";
+import { getCentralNews } from "@/lib/news/central";
 
 export const dynamic = "force-dynamic";
 
@@ -61,8 +62,13 @@ export async function GET(request: Request) {
     const cmsIds = new Set(publishedCmsArticles.map((a) => a.id));
     const nonDuplicatedRss = rssArticles.filter((a) => !cmsIds.has(a.id));
 
-    // Combine CMS articles (first) with RSS feeds
-    let allArticles = [...publishedCmsArticles, ...nonDuplicatedRss];
+    // 3b. Central CMS articles (published, within 7 days; [] when CENTRAL_CMS_API_URL is unset).
+    // Local CMS articles win on a slug clash.
+    const localSlugs = new Set(cmsArticles.map((a) => a.slug).filter(Boolean));
+    const centralArticles = (await getCentralNews()).filter((a) => !(a.slug && localSlugs.has(a.slug)));
+
+    // Combine CMS articles (first) with central articles and RSS feeds
+    let allArticles = [...publishedCmsArticles, ...centralArticles, ...nonDuplicatedRss];
 
     // Filter
     let filtered = allArticles.filter((article: NewsArticle) => {

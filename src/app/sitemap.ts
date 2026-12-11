@@ -1,10 +1,11 @@
 import { MetadataRoute } from "next";
 import { CMS_DB } from "@/lib/cms/db";
 import { getBaseUrl } from "@/lib/seo/config";
+import { fetchCentralArticles } from "@/lib/central-cms";
 
 export const dynamic = "force-dynamic";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const seoSettings = CMS_DB.getSEOSettings();
   const baseUrl = getBaseUrl(seoSettings.canonicalBaseUrl);
 
@@ -95,5 +96,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
 
-  return [...staticRoutes, ...countryRoutes, ...categoryRoutes, ...articleRoutes];
+  // Central CMS articles (published, within 7 days; [] when not configured). Local slugs win.
+  const localUrls = new Set(articleRoutes.map((r) => r.url));
+  const centralRoutes: MetadataRoute.Sitemap = (await fetchCentralArticles())
+    .map((article) => ({
+      url: `${baseUrl}/article/${article.slug}`,
+      lastModified: new Date(article.updatedAt ?? article.publishedAt),
+      changeFrequency: "daily" as const,
+      priority: 0.8,
+    }))
+    .filter((r) => !localUrls.has(r.url));
+
+  return [...staticRoutes, ...countryRoutes, ...categoryRoutes, ...articleRoutes, ...centralRoutes];
 }

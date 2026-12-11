@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CMS_DB } from "@/lib/cms/db";
+import { getCentralNewsArticle } from "@/lib/news/central";
 import { CURATED_MENA_INTELLIGENCE } from "@/lib/news/curated-seed";
 import ArticleClient from "@/components/article/ArticleClient";
 import { NewsArticleJsonLd, BreadcrumbJsonLd } from "@/components/seo/JsonLd";
@@ -15,7 +16,7 @@ interface PageProps {
   };
 }
 
-function resolveArticle(identifier: string): NewsArticle | null {
+function resolveLocalArticle(identifier: string): NewsArticle | null {
   // 1. Check CMS database
   const cmsArt = CMS_DB.getArticleBySlugOrId(identifier);
   if (cmsArt) {
@@ -60,10 +61,15 @@ function resolveArticle(identifier: string): NewsArticle | null {
   return null;
 }
 
+/** Local CMS and curated seed first; then the Central CMS (published, within 7 days, if configured). */
+async function resolveArticle(identifier: string): Promise<NewsArticle | null> {
+  return resolveLocalArticle(identifier) ?? (await getCentralNewsArticle(identifier));
+}
+
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const seo = CMS_DB.getSEOSettings();
   const baseUrl = getBaseUrl(seo.canonicalBaseUrl);
-  const article = resolveArticle(params.id);
+  const article = await resolveArticle(params.id);
 
   if (!article) {
     return {
@@ -144,10 +150,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   };
 }
 
-export default function ArticlePage({ params }: PageProps) {
+export default async function ArticlePage({ params }: PageProps) {
   const seo = CMS_DB.getSEOSettings();
   const baseUrl = getBaseUrl(seo.canonicalBaseUrl);
-  const article = resolveArticle(params.id);
+  const article = await resolveArticle(params.id);
 
   if (!article) {
     notFound();
