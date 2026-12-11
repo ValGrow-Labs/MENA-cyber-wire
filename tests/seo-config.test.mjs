@@ -9,12 +9,13 @@ test("the official address is menacyberwire.com", () => {
   assert.equal(getBaseUrl(""), "https://menacyberwire.com");
 });
 
-test("a configured address is used, without its trailing slash", () => {
+test("a configured address on menacyberwire.com is used, without its trailing slash", () => {
   assert.equal(getBaseUrl("https://menacyberwire.com/"), "https://menacyberwire.com");
   assert.equal(getBaseUrl(" https://staging.menacyberwire.com "), "https://staging.menacyberwire.com");
 });
 
-test("the old Vercel address is ignored, even when it is still saved in the SEO settings", () => {
-  assert.equal(getBaseUrl("https://mena-cyber-wire.vercel.app"), "https://menacyberwire.com");
-  assert.equal(getBaseUrl("https://mena-cyber-wire.vercel.app/"), "https://menacyberwire.com");
+test("an address on any other domain, such as an old hosting address saved in the SEO settings, is ignored", () => {
+  assert.equal(getBaseUrl("https://old-host.example.app"), "https://menacyberwire.com");
+  assert.equal(getBaseUrl("https://menacyberwire.com.other-site.net"), "https://menacyberwire.com");
+  assert.equal(getBaseUrl("not a web address"), "https://menacyberwire.com");
 });

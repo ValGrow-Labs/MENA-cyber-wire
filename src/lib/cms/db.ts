@@ -25,7 +25,7 @@ import { CURATED_MENA_INTELLIGENCE } from "@/lib/news/curated-seed";
 const BUNDLED_DIR = path.join(process.cwd(), "data", "cms");
 const TMP_DIR = path.join(os.tmpdir(), "mena-cyber-cms");
 
-// In-memory cache ensures zero EROFS exceptions on Vercel / read-only serverless platforms
+// In-memory cache ensures zero EROFS exceptions on read-only filesystems
 const memoryCache: Record<string, any> = {};
 
 function ensureDir(dir: string) {
@@ -74,14 +74,14 @@ function writeJsonAtomic<T>(filename: string, data: T): void {
   // Always update in-memory cache immediately
   memoryCache[filename] = data;
 
-  // Try writing to /tmp directory (works on Vercel and AWS Lambda)
+  // Try writing to /tmp directory (works on read-only filesystems)
   try {
     ensureDir(TMP_DIR);
     const tmpTarget = path.join(TMP_DIR, filename);
     fs.writeFileSync(tmpTarget, JSON.stringify(data, null, 2), "utf-8");
   } catch {}
 
-  // Try writing to local project directory (works in local dev, silently skipped on Vercel read-only filesystem)
+  // Try writing to local project directory (works in local dev, silently skipped on a read-only filesystem)
   try {
     ensureDir(BUNDLED_DIR);
     const localTarget = path.join(BUNDLED_DIR, filename);
