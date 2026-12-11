@@ -40,6 +40,17 @@ function CommunityPageContent() {
   const [commentError, setCommentError] = useState("");
 
   useEffect(() => {
+    fetch("/api/community")
+      .then((r) => r.json())
+      .then((d) => {
+        if (Array.isArray(d?.data) && d.data.length > 0) {
+          setPosts(d.data);
+        }
+      })
+      .catch(() => {});
+  }, []);
+
+  useEffect(() => {
     if (highlightedPostId) {
       const match = posts.find((p) => p.id === highlightedPostId);
       if (match) setActivePost(match);
@@ -134,7 +145,7 @@ function CommunityPageContent() {
       <header className="flex flex-wrap items-end justify-between gap-6">
         <div>
           <p className="kicker">Community</p>
-          <h1 className="mt-2 font-serif text-4xl font-semibold tracking-[-0.02em] text-ink sm:text-5xl">Practitioner discussions</h1>
+          <h1 className="mt-2 font-serif text-4xl font-semibold tracking-[-0.02em] text-ink sm:text-5xl">Cybersecurity Practitioner Discussions &amp; Threat Exchange</h1>
           <p className="mt-3 max-w-prose font-serif text-lg text-ink-2">
             Questions and field notes from people defending networks in the region.
           </p>
@@ -215,6 +226,7 @@ function CommunityPageContent() {
       )}
 
       <section aria-label="Discussions">
+        <h2 className="sr-only">Community Discussion Threads</h2>
         <div className="section-head items-end">
           <div role="tablist" aria-label="Sort" className="-mb-3 flex gap-5">
             {(["hot", "new"] as const).map((s) => (

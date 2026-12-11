@@ -50,10 +50,12 @@ export default function DailyBriefPage() {
   useEffect(() => {
     setPulse(getTodayCyberPulse());
     Promise.all([
-      fetch("/api/news?sortBy=latest").then((r) => r.json()),
-      fetch("/api/vulnerabilities?severity=CRITICAL").then((r) => r.json()),
+      fetch("/api/cyber-pulse").then((r) => r.json()).catch(() => null),
+      fetch("/api/news?sortBy=latest").then((r) => r.json()).catch(() => null),
+      fetch("/api/vulnerabilities?severity=CRITICAL").then((r) => r.json()).catch(() => null),
     ])
-      .then(([newsData, cveData]) => {
+      .then(([pulseData, newsData, cveData]) => {
+        if (pulseData?.pulse) setPulse(pulseData.pulse);
         if (Array.isArray(newsData?.data)) setTopStories(newsData.data.slice(0, 5));
         if (Array.isArray(cveData?.data)) setTopCves(cveData.data.slice(0, 3));
       })
@@ -66,7 +68,7 @@ export default function DailyBriefPage() {
       <header className="pb-6">
         <p className="kicker">Daily brief · {pulse?.date ?? " "}</p>
         <h1 className="mt-3 font-serif text-4xl font-semibold tracking-[-0.02em] text-ink sm:text-5xl">
-          The morning brief
+          Daily Cyber Intelligence Brief &amp; Defensive Telemetry
         </h1>
         <p className="mt-3 max-w-prose font-serif text-lg text-ink-2">
           What security teams in the region should know before the first meeting of the day.
@@ -146,7 +148,7 @@ export default function DailyBriefPage() {
                 <li key={cve.id} className="border-t border-rule py-4">
                   <a href={cve.sourceUrl} target="_blank" rel="noopener noreferrer" className="group block">
                     <span className="flex items-baseline justify-between gap-4 font-mono text-sm">
-                      <span className="text-ink group-hover:underline group-hover:underline-offset-4">{cve.id}</span>
+                      <h3 className="text-ink group-hover:underline group-hover:underline-offset-4 font-medium">{cve.id}</h3>
                       <span className="text-2xs uppercase tracking-wider text-signal tabular">
                         CVSS {cve.cvssScore.toFixed(1)}
                       </span>
@@ -171,7 +173,7 @@ export default function DailyBriefPage() {
 
         <Section n={4} title="This week's checklist">
           <ol className="space-y-3">
-            {ACTIONS.map((a, i) => (
+            {(pulse?.recommendedDefensiveActions || ACTIONS).map((a, i) => (
               <li key={i} className="flex gap-3 text-[0.9375rem] leading-relaxed text-ink-2">
                 <span className="font-mono text-2xs leading-6 text-ink-3 tabular">{String(i + 1).padStart(2, "0")}</span>
                 <span>{a}</span>

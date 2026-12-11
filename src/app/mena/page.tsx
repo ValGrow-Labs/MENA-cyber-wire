@@ -36,6 +36,7 @@ function LevelBars({ level, inverted = false }: { level: number; inverted?: bool
 
 function MenaWatchContent() {
   const searchParams = useSearchParams();
+  const [countries, setCountries] = useState<CountryData[]>(MENA_COUNTRIES);
   const [selected, setSelected] = useState<CountryData>(
     () => findCountry(searchParams.get("country")) || MENA_COUNTRIES.find((c) => c.code === "SA") || MENA_COUNTRIES[0]
   );
@@ -44,9 +45,28 @@ function MenaWatchContent() {
   const [followed, setFollowed] = useState<string[]>([]);
 
   useEffect(() => {
-    const match = findCountry(searchParams.get("country"));
+    fetch("/api/countries")
+      .then((r) => r.json())
+      .then((d) => {
+        if (Array.isArray(d?.data) && d.data.length > 0) {
+          setCountries(d.data);
+          const currentCode = selected.code;
+          const updated = d.data.find((c: CountryData) => c.code === currentCode);
+          if (updated) setSelected(updated);
+        }
+      })
+      .catch(() => {});
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useEffect(() => {
+    const match = countries.find(
+      (x) =>
+        x.code.toLowerCase() === searchParams.get("country")?.toLowerCase() ||
+        x.name.toLowerCase() === searchParams.get("country")?.toLowerCase()
+    );
     if (match) setSelected(match);
-  }, [searchParams]);
+  }, [searchParams, countries]);
 
   useEffect(() => {
     const sync = () => setFollowed(LocalStore.getFollowedCountries());
@@ -84,7 +104,7 @@ function MenaWatchContent() {
       <header className="pb-6">
         <p className="kicker">Country desks</p>
         <h1 className="mt-3 font-serif text-4xl font-semibold tracking-[-0.02em] text-ink sm:text-5xl">
-          Thirteen countries, one region
+          MENA Sovereign Desks: Regional Cyber Telemetry &amp; CERT Directives
         </h1>
         <p className="mt-3 max-w-prose font-serif text-lg text-ink-2">
           National CERTs, exposed sectors and the latest reporting for each country we cover.
@@ -95,7 +115,7 @@ function MenaWatchContent() {
         {/* Index */}
         <nav aria-label="Countries" className="md:col-span-4">
           {REGIONS.map((region) => {
-            const list = MENA_COUNTRIES.filter((c) => c.region === region);
+            const list = countries.filter((c) => c.region === region);
             if (!list.length) return null;
             return (
               <div key={region} className="mb-6 last:mb-0">
@@ -208,7 +228,7 @@ function MenaWatchContent() {
         {!loading && articles.length > 0 && (
           <div className="border-b border-rule">
             {articles.map((a) => (
-              <NewsCard key={a.id} article={a} />
+              <NewsCard key={a.id} article={a} headingLevel="h3" />
             ))}
           </div>
         )}

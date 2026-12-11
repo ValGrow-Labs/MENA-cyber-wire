@@ -82,12 +82,12 @@ function Lead({ lead, related, image }: { lead: NewsArticle; related: NewsArticl
     <article>
       {/* Photo and headline side by side, so the headline is visible without scrolling. */}
       <Link href={href(lead)} className="group grid gap-6 md:grid-cols-12">
-        <StoryCover article={image ? { ...lead, imageUrl: image } : lead} width={1400} className="aspect-[4/3] w-full md:col-span-7" />
+        <StoryCover article={image ? { ...lead, imageUrl: image } : lead} width={1400} priority={true} className="aspect-[4/3] w-full md:col-span-7" />
         <div className="md:col-span-5">
           <p className="text-sm font-semibold text-ink-3">{lead.country || lead.category}</p>
-          <h1 className="mt-1 text-[1.75rem] font-bold leading-[1.15] text-ink group-hover:underline group-hover:decoration-2 group-hover:underline-offset-4 xl:text-[2.125rem]">
+          <h2 className="mt-1 text-[1.75rem] font-bold leading-[1.15] text-ink group-hover:underline group-hover:decoration-2 group-hover:underline-offset-4 xl:text-[2.125rem]">
             {lead.title}
-          </h1>
+          </h2>
           {lead.description && <p className="mt-3 text-[1.0625rem] leading-relaxed text-ink-2 line-clamp-5">{lead.description}</p>}
           {meta(lead)}
         </div>
@@ -112,13 +112,15 @@ function TopStories({ items }: { items: NewsArticle[] }) {
     <ol className="divide-y divide-rule">
       {items.map((a) => (
         <li key={a.id}>
-          <Link href={href(a)} className="group flex gap-4 py-4 first:pt-0">
-            <div className="min-w-0 flex-1">
-              <h3 className="text-[1.0625rem] font-bold leading-snug text-ink group-hover:underline group-hover:underline-offset-2">{a.title}</h3>
-              {meta(a)}
-            </div>
-            <StoryCover article={a} width={360} className="aspect-[4/3] w-28 shrink-0" />
-          </Link>
+          <article>
+            <Link href={href(a)} className="group flex gap-4 py-4 first:pt-0">
+              <div className="min-w-0 flex-1">
+                <h3 className="text-[1.0625rem] font-bold leading-snug text-ink group-hover:underline group-hover:underline-offset-2">{a.title}</h3>
+                {meta(a)}
+              </div>
+              <StoryCover article={a} width={360} className="aspect-[4/3] w-28 shrink-0" />
+            </Link>
+          </article>
         </li>
       ))}
     </ol>
@@ -129,11 +131,13 @@ function CardRow({ items }: { items: NewsArticle[] }) {
   return (
     <div className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
       {items.map((a) => (
-        <Link key={a.id} href={href(a)} className="view-in group block">
-          <StoryCover article={a} width={700} className="aspect-[16/10] w-full" />
-          <h3 className="mt-3 text-[1.0625rem] font-bold leading-snug text-ink group-hover:underline group-hover:underline-offset-2">{a.title}</h3>
-          {meta(a)}
-        </Link>
+        <article key={a.id} className="view-in group block">
+          <Link href={href(a)} className="block">
+            <StoryCover article={a} width={700} className="aspect-[16/10] w-full" />
+            <h3 className="mt-3 text-[1.0625rem] font-bold leading-snug text-ink group-hover:underline group-hover:underline-offset-2">{a.title}</h3>
+            {meta(a)}
+          </Link>
+        </article>
       ))}
     </div>
   );
@@ -204,31 +208,38 @@ export function SectionBlock({ title, more, items }: { title: string; more: stri
     <section aria-label={title} className="view-in">
       <div className="flex items-baseline justify-between border-t-2 border-ink pt-3">
         <h2 className="text-xl font-bold tracking-[-0.02em] text-ink">{title}</h2>
-        <Link href={more} className="inline-flex items-center gap-0.5 text-sm font-semibold text-ink-2 hover:text-brand">
+        <Link
+          href={more}
+          aria-label={`More ${title} dispatches`}
+          className="inline-flex items-center gap-0.5 text-sm font-semibold text-ink-2 hover:text-brand"
+        >
           More <ChevronRight className="h-4 w-4" strokeWidth={2} />
         </Link>
       </div>
       <div className="mt-5 grid gap-6 sm:grid-cols-12">
-        <Link href={href(first)} className="group sm:col-span-7">
-          <StoryCover article={first} width={900} className="aspect-[16/10] w-full rounded-xl" />
-          <h3 className="mt-3 text-xl font-bold leading-snug tracking-[-0.02em] text-ink group-hover:underline group-hover:underline-offset-2">
-            {first.title}
-          </h3>
-          <p className="mt-1.5 text-[0.9375rem] leading-relaxed text-ink-2 line-clamp-2">{first.description}</p>
-          <p className="mt-2 text-xs text-ink-3">{ago(first.publishedAt)}</p>
-        </Link>
+        <article className="sm:col-span-7">
+          <Link href={href(first)} className="group block">
+            <StoryCover article={first} width={900} className="aspect-[16/10] w-full rounded-xl" />
+            <h3 className="mt-3 text-xl font-bold leading-snug tracking-[-0.02em] text-ink group-hover:underline group-hover:underline-offset-2">
+              {first.title}
+            </h3>
+            {first.description && <p className="mt-1.5 text-[0.9375rem] leading-relaxed text-ink-2 line-clamp-2">{first.description}</p>}
+            <p className="mt-2 text-xs text-ink-3">{ago(first.publishedAt)}</p>
+          </Link>
+        </article>
         <ul className="divide-y divide-rule sm:col-span-5">
           {rest.map((a) => (
             <li key={a.id}>
-              <Link href={href(a)} className="group flex gap-4 py-4 first:pt-0">
-                <div className="min-w-0 flex-1">
-                  <h3 className="font-bold leading-snug text-ink group-hover:underline group-hover:underline-offset-2">{a.title}</h3>
-                  <p className="mt-1.5 text-xs text-ink-3">
-                    {ago(a.publishedAt)} <span className="ml-2">{a.sourceName}</span>
-                  </p>
-                </div>
-                
-              </Link>
+              <article>
+                <Link href={href(a)} className="group flex gap-4 py-4 first:pt-0">
+                  <div className="min-w-0 flex-1">
+                    <h3 className="font-bold leading-snug text-ink group-hover:underline group-hover:underline-offset-2">{a.title}</h3>
+                    <p className="mt-1.5 text-xs text-ink-3">
+                      {ago(a.publishedAt)} <span className="ml-2">{a.sourceName}</span>
+                    </p>
+                  </div>
+                </Link>
+              </article>
             </li>
           ))}
         </ul>
@@ -244,17 +255,19 @@ export function RiverList({ items, compact = false }: { items: NewsArticle[]; co
     <ul className="grid gap-x-12 lg:grid-cols-2">
       {items.map((a) => (
         <li key={a.id} className="border-t border-rule">
-          <Link href={href(a)} className="view-in group flex gap-5 py-5">
-            {!compact && <StoryCover article={a} width={420} className="aspect-[4/3] w-36 shrink-0 sm:w-44" />}
-            <div className="min-w-0 flex-1">
-              <p className="text-xs font-semibold text-ink-3">{a.country || a.category}</p>
-              <h3 className="mt-1 text-lg font-bold leading-snug text-ink group-hover:underline group-hover:underline-offset-2">{a.title}</h3>
-              {!compact && a.description && <p className="mt-1.5 text-[0.9375rem] leading-relaxed text-ink-2 line-clamp-2">{a.description}</p>}
-              <p className="mt-2 text-[0.8125rem] text-ink-3">
-                {a.sourceName}, {ago(a.publishedAt).toLowerCase()}
-              </p>
-            </div>
-          </Link>
+          <article>
+            <Link href={href(a)} className="view-in group flex gap-5 py-5">
+              {!compact && <StoryCover article={a} width={420} className="aspect-[4/3] w-36 shrink-0 sm:w-44" />}
+              <div className="min-w-0 flex-1">
+                <p className="text-xs font-semibold text-ink-3">{a.country || a.category}</p>
+                <h3 className="mt-1 text-lg font-bold leading-snug text-ink group-hover:underline group-hover:underline-offset-2">{a.title}</h3>
+                {!compact && a.description && <p className="mt-1.5 text-[0.9375rem] leading-relaxed text-ink-2 line-clamp-2">{a.description}</p>}
+                <p className="mt-2 text-[0.8125rem] text-ink-3">
+                  {a.sourceName}, {ago(a.publishedAt).toLowerCase()}
+                </p>
+              </div>
+            </Link>
+          </article>
         </li>
       ))}
     </ul>

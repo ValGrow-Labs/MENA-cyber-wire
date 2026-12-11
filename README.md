@@ -82,10 +82,14 @@ Direct integration with the National Vulnerability Database (NVD API 2.0) and CI
 
 ## 📰 Central CMS Articles
 
-Articles published for this site in the Central CMS (CMS slug `mena-cyberwire`) appear alongside the live feeds: `/api/news` merges them in by date, and each opens at `/article/cms-<slug>`.
+Articles published for this site in the Central CMS (CMS slug `mena-cyberwire`) appear alongside the live feeds: `/api/news` merges them in by date, each opens at `/article/cms-<slug>` with its own title, description, canonical URL and NewsArticle schema, and they are listed in `sitemap.xml` (and in `news-sitemap.xml` for their first 48 hours).
+
+The Central CMS is our separate CMS for the five news websites. It is not this site's own CMS Admin panel (`/cms-admin`): Central CMS articles never appear in the CMS Admin panel and can't be edited there. Edit them in the Central CMS.
 
 | Variable | Where | Meaning |
 | :--- | :--- | :--- |
-| `CENTRAL_CMS_URL` | Server only (`.env.local` or the host's environment) | The CMS address, e.g. `https://cms.example.com`. Unset turns CMS articles off and the site works as before. Never give it a `NEXT_PUBLIC_` name. |
+| `CENTRAL_CMS_URL` | Server only | The Central CMS address, e.g. `https://cms.example.com`. Unset turns Central CMS articles off and the site works as before. Never give it a `NEXT_PUBLIC_` name. |
 
-See `.env.example`. The CMS is read from the server with a 3-second timeout and a 60-second cache, so new articles show within a minute, and the site keeps working when the CMS is slow or down. The client (`src/lib/cms/cms-client.ts`) is copied unchanged from the Central CMS repo; the mapping lives in `src/lib/cms/cms-news.ts` and is tested by `npm test`.
+**To turn it on in production,** add `CENTRAL_CMS_URL` to the site's environment variables in Coolify (as a runtime variable; it is not needed at build time), then redeploy. Locally, put it in `.env.local` (see `.env.example`).
+
+The Central CMS is read from the server with a 3-second timeout and a 60-second cache, so new articles show within a minute, and the site keeps working when the CMS is slow or down. The client (`src/lib/central-cms/cms-client.ts`) is copied unchanged from the Central CMS repo; the mapping lives in `src/lib/central-cms/cms-news.ts` and is tested by `npm test`.

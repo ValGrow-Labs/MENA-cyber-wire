@@ -30,7 +30,7 @@ interface Advisory {
 }
 
 const iconBtn =
-  "relative flex h-9 w-9 items-center justify-center rounded-full text-ink-2 transition-colors duration-200 hover:bg-paper-sunk hover:text-ink";
+  "relative flex h-10 w-10 items-center justify-center rounded-full text-ink-2 transition-colors duration-200 hover:bg-paper-sunk hover:text-ink sm:h-9 sm:w-9";
 
 export default function Header() {
   const router = useRouter();

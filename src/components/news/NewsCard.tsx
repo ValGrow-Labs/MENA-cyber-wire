@@ -11,13 +11,15 @@ import StoryCover from "@/components/shared/StoryCover";
 interface NewsCardProps {
   article: NewsArticle;
   priority?: boolean;
+  headingLevel?: "h2" | "h3";
 }
 
 /** A row in the story river: timestamp column · story · optional thumbnail. */
-export default function NewsCard({ article }: NewsCardProps) {
+export default function NewsCard({ article, priority, headingLevel = "h3" }: NewsCardProps) {
   const [isSaved, setIsSaved] = useState(false);
   const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState(false);
+  const HeadingTag = headingLevel;
 
   useEffect(() => {
     setIsSaved(LocalStore.isBookmarked(article.id));
@@ -81,9 +83,9 @@ export default function NewsCard({ article }: NewsCardProps) {
           {article.category}
         </p>
         <Link href={`/article/${article.id}`}>
-          <h2 className="mt-1 text-lg font-bold leading-snug text-ink group-hover:underline group-hover:underline-offset-2 sm:text-xl">
+          <HeadingTag className="mt-1 text-lg font-bold leading-snug text-ink group-hover:underline group-hover:underline-offset-2 sm:text-xl">
             {article.title}
-          </h2>
+          </HeadingTag>
         </Link>
         {article.description && (
           <p className="mt-1.5 max-w-3xl text-[0.9375rem] leading-relaxed text-ink-2 line-clamp-2">{article.description}</p>

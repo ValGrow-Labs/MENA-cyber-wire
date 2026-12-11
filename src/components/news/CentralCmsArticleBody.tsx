@@ -1,5 +1,5 @@
 import { Fragment, type ReactNode } from "react";
-import type { CmsBlock, CmsInline } from "@/lib/cms/cms-client";
+import type { CmsBlock, CmsInline } from "@/lib/central-cms/cms-client";
 
 /**
  * The body of a Central CMS story. Its blocks are plain data (text with bold, italic and web
@@ -37,7 +37,7 @@ function Inlines({ inlines }: { inlines: CmsInline[] }) {
 const DROP_CAP =
   "first-letter:float-left first-letter:mr-2 first-letter:mt-1 first-letter:font-serif first-letter:text-[3.6rem] first-letter:font-semibold first-letter:leading-[0.85] first-letter:text-ink";
 
-export default function CmsArticleBody({ blocks }: { blocks: CmsBlock[] }) {
+export default function CentralCmsArticleBody({ blocks }: { blocks: CmsBlock[] }) {
   return (
     <>
       {blocks.map((block, i) => {

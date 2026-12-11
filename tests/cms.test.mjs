@@ -1,13 +1,14 @@
-// Tests for the Central CMS adapter (src/lib/cms/cms-news.ts). Run with `npm test`.
+// Tests for the Central CMS adapter (src/lib/central-cms/cms-news.ts). Run with `npm test`.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
-  CMS_SITE,
-  createCmsNews,
+  CENTRAL_CMS_SITE,
+  createCentralCmsNews,
   mapCategory,
-  mergeCmsArticles,
+  mergeCentralCmsArticles,
   toNewsArticle,
-} from "../src/lib/cms/cms-news.ts";
+  withoutClashes,
+} from "../src/lib/central-cms/cms-news.ts";
 
 /** A CmsArticle as the client returns it. */
 function cmsArticle(overrides = {}) {
@@ -95,6 +96,9 @@ test("toNewsArticle maps a CMS article to a NewsArticle", () => {
   assert.equal(a.sourceName, "SecurityWeek");
   assert.equal(a.sourceUrl, "https://www.securityweek.com/github/");
   assert.equal(a.publishedAt, "2026-12-11T13:48:18.468Z");
+  assert.equal(a.updatedAt, undefined);
+  assert.equal(a.author, "MENA Cyber Wire Staff");
+  assert.equal(a.slug, undefined, "no slug, so links and canonical URLs stay /article/cms-<slug>");
   assert.equal(a.region, "MENA General");
   assert.equal(a.country, undefined);
   assert.equal(a.category, "Data Breach");
@@ -108,6 +112,12 @@ test("toNewsArticle maps a CMS article to a NewsArticle", () => {
   assert.deepEqual(a.tags, ["GitHub", "Data Breach"]);
   assert.deepEqual(a.blocks, cmsArticle().blocks);
   assert.ok(!a.id.startsWith("mcw-desk-"), "CMS stories must not be treated as desk background pieces");
+});
+
+test("toNewsArticle keeps the CMS's update time and leaves out an empty author", () => {
+  const a = toNewsArticle(cmsArticle({ updatedAt: "2026-12-12T08:00:00.000Z", author: "" }));
+  assert.equal(a.updatedAt, "2026-12-12T08:00:00.000Z");
+  assert.equal(a.author, undefined);
 });
 
 test("toNewsArticle credits the site itself when the article has no source line", () => {
@@ -152,7 +162,7 @@ test("mapCategory files ransomware incidents under Ransomware", () => {
 // ---------------------------------------------------------------------------------------------
 // Merging
 
-test("mergeCmsArticles adds CMS stories and sorts everything newest first", () => {
+test("mergeCentralCmsArticles adds CMS stories and sorts everything newest first", () => {
   const feed = [
     feedItem({ id: "pub-old", title: "Old", publishedAt: "2026-12-01T00:00:00.000Z" }),
     feedItem({ id: "pub-new", title: "New", publishedAt: "2026-12-11T12:00:00.000Z" }),
@@ -161,7 +171,7 @@ test("mergeCmsArticles adds CMS stories and sorts everything newest first", () =
     toNewsArticle(cmsArticle({ slug: "a", title: "CMS A", publishedAt: "2026-12-11T13:00:00.000Z" })),
     toNewsArticle(cmsArticle({ slug: "b", title: "CMS B", publishedAt: "2026-12-05T00:00:00.000Z" })),
   ];
-  const merged = mergeCmsArticles(feed, cms);
+  const merged = mergeCentralCmsArticles(feed, cms);
   assert.deepEqual(
     merged.map((a) => a.id),
     ["cms-a", "pub-new", "cms-b", "pub-old"]
@@ -169,7 +179,7 @@ test("mergeCmsArticles adds CMS stories and sorts everything newest first", () =
   assert.deepEqual(feed.map((a) => a.id), ["pub-old", "pub-new"], "the feed array is not changed");
 });
 
-test("mergeCmsArticles keeps the site's own story when a CMS story clashes with it", () => {
+test("mergeCentralCmsArticles keeps the site's own story when a CMS story clashes with it", () => {
   const feed = [
     feedItem({ id: "pub-1", title: "GitHub says enterprise customer data was exposed!" }),
     feedItem({ id: "cms-same-id", title: "Something else" }),
@@ -179,14 +189,29 @@ test("mergeCmsArticles keeps the site's own story when a CMS story clashes with 
     toNewsArticle(cmsArticle({ slug: "same-id", title: "A different title" })),
     toNewsArticle(cmsArticle({ slug: "fresh", title: "A fresh story" })),
   ];
-  const merged = mergeCmsArticles(feed, cms);
+  const merged = mergeCentralCmsArticles(feed, cms);
   assert.deepEqual(merged.map((a) => a.id).sort(), ["cms-fresh", "cms-same-id", "pub-1"]);
   assert.equal(merged.find((a) => a.id === "cms-same-id").title, "Something else");
 });
 
-test("mergeCmsArticles returns the feed untouched when there are no CMS stories", () => {
+test("withoutClashes drops CMS stories that repeat a site article (by id or title) or each other", () => {
+  const own = [
+    { id: "art-1", title: "GitHub says enterprise customer data was exposed!" },
+    { id: "cms-taken", title: "A site article whose id looks like a CMS id" },
+  ];
+  const cms = [
+    toNewsArticle(cmsArticle({ slug: "github", title: "GitHub Says Enterprise Customer Data Was Exposed" })),
+    toNewsArticle(cmsArticle({ slug: "taken", title: "Another title" })),
+    toNewsArticle(cmsArticle({ slug: "fresh", title: "A fresh story" })),
+    toNewsArticle(cmsArticle({ slug: "fresh-again", title: "A Fresh Story" })),
+  ];
+  assert.deepEqual(withoutClashes(own, cms).map((a) => a.id), ["cms-fresh"]);
+  assert.deepEqual(withoutClashes([], []), []);
+});
+
+test("mergeCentralCmsArticles returns the feed untouched when there are no CMS stories", () => {
   const feed = [feedItem({ id: "b", publishedAt: "2026-01-01T00:00:00.000Z" }), feedItem({ id: "a" })];
-  assert.equal(mergeCmsArticles(feed, []), feed);
+  assert.equal(mergeCentralCmsArticles(feed, []), feed);
 });
 
 // ---------------------------------------------------------------------------------------------
@@ -199,25 +224,25 @@ test("off when CENTRAL_CMS_URL is unset: no requests, no stories", async () => {
     return jsonResponse({ articles: [] });
   };
   for (const baseUrl of [undefined, "", "   "]) {
-    const news = createCmsNews({ baseUrl, fetchImpl, log: quiet });
+    const news = createCentralCmsNews({ baseUrl, fetchImpl, log: quiet });
     assert.equal(news.enabled, false);
-    assert.deepEqual(await news.getCmsArticles(), []);
-    assert.equal(await news.getCmsArticle("cms-github-breach"), null);
+    assert.deepEqual(await news.getArticles(), []);
+    assert.equal(await news.getStory("cms-github-breach"), null);
   }
   assert.equal(calls, 0);
 });
 
-test("getCmsArticles reads this site's published articles and maps them", async () => {
+test("getArticles reads this site's published articles and maps them", async () => {
   const seen = [];
   const fetchImpl = async (url, init) => {
     seen.push({ url, init });
     return jsonResponse({ articles: [apiRow(), { broken: true }] });
   };
-  const news = createCmsNews({ baseUrl: "http://cms.test/", fetchImpl, log: quiet });
-  assert.equal(CMS_SITE, "mena-cyberwire");
+  const news = createCentralCmsNews({ baseUrl: "http://cms.test/", fetchImpl, log: quiet });
+  assert.equal(CENTRAL_CMS_SITE, "mena-cyberwire");
   assert.equal(news.enabled, true);
 
-  const list = await news.getCmsArticles();
+  const list = await news.getArticles();
   assert.equal(seen.length, 1);
   assert.equal(seen[0].url, "http://cms.test/api/public/articles?website=mena-cyberwire&limit=50");
   assert.deepEqual(seen[0].init.next, { revalidate: 60 });
@@ -233,22 +258,38 @@ test("getCmsArticles reads this site's published articles and maps them", async 
   assert.equal(a.blocks[0].inlines[0].text, "German police have announced a takedown.");
 });
 
-test("getCmsArticle looks a story up by its cms- id", async () => {
+test("getStory looks a story up by its cms- id, with its SEO title and description", async () => {
   const seen = [];
   const fetchImpl = async (url) => {
     seen.push(url);
     if (url.includes("/missing")) return jsonResponse({ error: "not found" }, 404);
     return jsonResponse({ article: apiRow() });
   };
-  const news = createCmsNews({ baseUrl: "http://cms.test", fetchImpl, log: quiet });
+  const news = createCentralCmsNews({ baseUrl: "http://cms.test", fetchImpl, log: quiet });
 
-  const a = await news.getCmsArticle("cms-chaos-ransomware-takedown");
-  assert.equal(a.id, "cms-chaos-ransomware-takedown");
+  const story = await news.getStory("cms-chaos-ransomware-takedown");
+  assert.equal(story.article.id, "cms-chaos-ransomware-takedown");
+  assert.equal(story.article.blocks[0].inlines[0].text, "German police have announced a takedown.");
+  // The row has no SEO fields, so the client falls back to the title and excerpt.
+  assert.equal(story.seoTitle, "Police Dismantle Chaos Ransomware Infrastructure");
+  assert.equal(story.seoDescription, "An international operation took down the group's servers.");
   assert.equal(seen[0], "http://cms.test/api/public/articles/chaos-ransomware-takedown?website=mena-cyberwire");
 
-  assert.equal(await news.getCmsArticle("cms-missing"), null);
-  assert.equal(await news.getCmsArticle("pub-12345"), null);
-  assert.equal(await news.getCmsArticle("mcw-desk-pan-os-3400"), null);
+  const seoRow = apiRow({ slug: "seo", seo_title: "Chaos Ransomware Servers Seized", meta_description: "Police seized the servers." });
+  const seoNews = createCentralCmsNews({
+    baseUrl: "http://cms.test",
+    fetchImpl: async () => jsonResponse({ article: seoRow }),
+    log: quiet,
+  });
+  const withSeo = await seoNews.getStory("cms-seo");
+  assert.equal(withSeo.seoTitle, "Chaos Ransomware Servers Seized");
+  assert.equal(withSeo.seoDescription, "Police seized the servers.");
+  assert.equal(withSeo.article.title, "Police Dismantle Chaos Ransomware Infrastructure");
+
+  assert.equal(await news.getStory("cms-missing"), null);
+  assert.equal(await news.getStory("pub-12345"), null);
+  assert.equal(await news.getStory("mcw-desk-pan-os-3400"), null);
+  assert.equal(await news.getStory("art-1795413282319"), null);
   assert.equal(seen.length, 2, "ids that are not CMS ids never reach the CMS");
 });
 
@@ -256,7 +297,7 @@ test("a CMS that can't be reached gives no stories instead of an error", async (
   const fetchImpl = async () => {
     throw new TypeError("fetch failed");
   };
-  const news = createCmsNews({ baseUrl: "http://127.0.0.1:9", fetchImpl, log: quiet });
-  assert.deepEqual(await news.getCmsArticles(), []);
-  assert.equal(await news.getCmsArticle("cms-anything"), null);
+  const news = createCentralCmsNews({ baseUrl: "http://127.0.0.1:9", fetchImpl, log: quiet });
+  assert.deepEqual(await news.getArticles(), []);
+  assert.equal(await news.getStory("cms-anything"), null);
 });

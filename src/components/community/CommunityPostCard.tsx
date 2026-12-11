@@ -99,9 +99,9 @@ export default function CommunityPostCard({ post, onOpen }: Props) {
         </div>
 
         <button onClick={onOpen} className="mt-3 block text-left">
-          <h2 className="font-serif text-xl font-semibold leading-snug tracking-[-0.01em] text-ink decoration-1 underline-offset-[5px] group-hover:underline">
+          <h3 className="font-serif text-xl font-semibold leading-snug tracking-[-0.01em] text-ink decoration-1 underline-offset-[5px] group-hover:underline">
             {post.title}
-          </h2>
+          </h3>
         </button>
 
         <p className="mt-2 max-w-prose text-[0.9375rem] leading-relaxed text-ink-2 line-clamp-3">{post.body}</p>

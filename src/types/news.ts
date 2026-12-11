@@ -1,4 +1,4 @@
-import type { CmsBlock } from "@/lib/cms/cms-client";
+import type { CmsBlock } from "@/lib/central-cms/cms-client";
 
 export type VerificationStatus = "SIGNAL" | "WATCH" | "UNVERIFIED";
 
@@ -42,6 +42,9 @@ export interface NewsArticle {
   commentCount: number;
   readTime?: string;
   isDemo?: boolean;
+  slug?: string;
+  author?: string;
+  updatedAt?: string;
   /** Body of a Central CMS story (id "cms-<slug>"), rendered with React elements on the article page. */
   blocks?: CmsBlock[];
 }

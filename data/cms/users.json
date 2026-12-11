@@ -1,0 +1,14 @@
+[
+  {
+    "id": "usr-admin-01",
+    "name": "Senior Cyber Desk Editor",
+    "email": "vglmena@101745gmail.com",
+    "passwordHash": "b8fb02063388cb4e96f992c3a83c026be9b9ebe44b182c3c9fc395fbb4db656a10b74b3b280afd001aa5cbaabe6c9efeb8a359badc6723384bd458d7a3e381d3",
+    "salt": "93eca06166fa36bdc16aba956ea1938e",
+    "role": "SUPER_ADMIN",
+    "avatarUrl": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80",
+    "createdAt": "2026-11-22T11:52:48.382Z",
+    "isActive": true,
+    "lastLoginAt": "2026-12-04T10:31:00.531Z"
+  }
+]

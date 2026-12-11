@@ -18,14 +18,16 @@ export default function CVECard({ cve }: Props) {
   return (
     <article className="group grid grid-cols-[1fr_auto] gap-x-5 gap-y-2 border-t border-rule py-4 sm:grid-cols-[10.5rem_1fr_4.5rem_6.5rem]">
       <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 sm:block">
-        <a
-          href={cve.sourceUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="font-mono text-sm font-medium text-ink underline-offset-4 hover:underline"
-        >
-          {cve.id}
-        </a>
+        <h3 className="font-mono text-sm font-medium text-ink">
+          <a
+            href={cve.sourceUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline-offset-4 hover:underline"
+          >
+            {cve.id}
+          </a>
+        </h3>
         {cve.isExploitedInWild && (
           <span className="tag text-signal sm:mt-1.5 sm:flex">
             <span className="h-1.5 w-1.5 bg-signal" aria-hidden />

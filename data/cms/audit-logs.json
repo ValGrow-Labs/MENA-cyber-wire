@@ -1,0 +1,207 @@
+[
+  {
+    "adminId": "usr-admin-01",
+    "adminEmail": "admin@menacyberwire.com",
+    "adminName": "Senior Cyber Desk Editor",
+    "action": "AUTH_LOGIN_SUCCESS",
+    "targetType": "AUTH",
+    "details": "Successful login as SUPER_ADMIN",
+    "ipAddress": "::1",
+    "id": "log-1795420954415-744",
+    "timestamp": "2026-11-23T08:02:34.415Z"
+  },
+  {
+    "adminId": "usr-admin-01",
+    "adminEmail": "admin@menacyberwire.com",
+    "adminName": "Senior Cyber Desk Editor",
+    "action": "AUTH_LOGOUT",
+    "targetType": "AUTH",
+    "details": "Admin logged out.",
+    "id": "log-1795420913436-732",
+    "timestamp": "2026-11-23T08:01:53.436Z"
+  },
+  {
+    "adminId": "usr-admin-01",
+    "adminEmail": "admin@menacyberwire.com",
+    "adminName": "Senior Cyber Desk Editor",
+    "action": "AUTH_LOGIN_SUCCESS",
+    "targetType": "AUTH",
+    "details": "Successful login as SUPER_ADMIN",
+    "ipAddress": "::1",
+    "id": "log-1795420910296-22",
+    "timestamp": "2026-11-23T08:01:50.296Z"
+  },
+  {
+    "adminId": "usr-admin-01",
+    "adminEmail": "admin@menacyberwire.com",
+    "adminName": "Senior Cyber Desk Editor",
+    "action": "AUTH_LOGOUT",
+    "targetType": "AUTH",
+    "details": "Admin logged out.",
+    "id": "log-1795420633242-781",
+    "timestamp": "2026-11-23T07:57:13.242Z"
+  },
+  {
+    "adminId": "usr-admin-01",
+    "adminEmail": "admin@menacyberwire.com",
+    "adminName": "Senior Cyber Desk Editor",
+    "action": "AUTH_LOGIN_SUCCESS",
+    "targetType": "AUTH",
+    "details": "Successful login as SUPER_ADMIN",
+    "ipAddress": "::1",
+    "id": "log-1795420613095-460",
+    "timestamp": "2026-11-23T07:56:53.095Z"
+  },
+  {
+    "adminId": "usr-admin-01",
+    "adminEmail": "admin@menacyberwire.com",
+    "adminName": "Senior Cyber Desk Editor",
+    "action": "AUTH_LOGOUT",
+    "targetType": "AUTH",
+    "details": "Admin logged out.",
+    "id": "log-1795420588170-660",
+    "timestamp": "2026-11-23T07:56:28.170Z"
+  },
+  {
+    "adminId": "usr-admin-01",
+    "adminEmail": "admin@menacyberwire.com",
+    "adminName": "Senior Cyber Desk Editor",
+    "action": "AUTH_LOGIN_SUCCESS",
+    "targetType": "AUTH",
+    "details": "Successful login as SUPER_ADMIN",
+    "ipAddress": "::1",
+    "id": "log-1795420479520-777",
+    "timestamp": "2026-11-23T07:54:39.520Z"
+  },
+  {
+    "adminId": "usr-admin-01",
+    "adminEmail": "admin@menacyberwire.com",
+    "adminName": "Senior Cyber Desk Editor",
+    "action": "AUTH_LOGIN_SUCCESS",
+    "targetType": "AUTH",
+    "details": "Successful login as SUPER_ADMIN",
+    "ipAddress": "::1",
+    "id": "log-1795420469776-9",
+    "timestamp": "2026-11-23T07:54:29.776Z"
+  },
+  {
+    "adminId": "usr-admin-01",
+    "adminEmail": "admin@menacyberwire.com",
+    "adminName": "Senior Cyber Desk Editor",
+    "action": "AUTH_LOGIN_FAILED",
+    "targetType": "AUTH",
+    "details": "Invalid password supplied.",
+    "ipAddress": "::1",
+    "id": "log-1795418862519-335",
+    "timestamp": "2026-11-23T07:27:42.519Z"
+  },
+  {
+    "adminId": "usr-admin-01",
+    "adminEmail": "admin@menacyberwire.com",
+    "adminName": "Senior Cyber Desk Editor",
+    "action": "AUTH_LOGIN_SUCCESS",
+    "targetType": "AUTH",
+    "details": "Successful login as SUPER_ADMIN",
+    "ipAddress": "::1",
+    "id": "log-1795418687521-687",
+    "timestamp": "2026-11-23T07:24:47.521Z"
+  },
+  {
+    "adminId": "usr-admin-01",
+    "adminEmail": "admin@menacyberwire.com",
+    "adminName": "Senior Cyber Desk Editor",
+    "action": "AUTH_LOGIN_SUCCESS",
+    "targetType": "AUTH",
+    "details": "Successful login as SUPER_ADMIN",
+    "ipAddress": "::1",
+    "id": "log-1795414244047-8",
+    "timestamp": "2026-11-23T06:10:44.047Z"
+  },
+  {
+    "adminId": "usr-admin-01",
+    "adminEmail": "admin@menacyberwire.com",
+    "adminName": "Senior Cyber Desk Editor",
+    "action": "AUTH_LOGIN_FAILED",
+    "targetType": "AUTH",
+    "details": "Invalid password supplied.",
+    "ipAddress": "::1",
+    "id": "log-1795414238824-849",
+    "timestamp": "2026-11-23T06:10:38.824Z"
+  },
+  {
+    "adminId": "usr-admin-01",
+    "adminEmail": "admin@menacyberwire.com",
+    "adminName": "Senior Cyber Desk Editor",
+    "action": "AUTH_LOGOUT",
+    "targetType": "AUTH",
+    "details": "Admin logged out.",
+    "id": "log-1795414233503-918",
+    "timestamp": "2026-11-23T06:10:33.503Z"
+  },
+  {
+    "adminId": "usr-admin-01",
+    "adminEmail": "admin@menacyberwire.com",
+    "adminName": "Senior Cyber Desk Editor",
+    "action": "ARTICLE_CREATE",
+    "targetType": "ARTICLE",
+    "targetId": "art-1795413282319",
+    "targetTitle": "Test Advisory: Zero-Day Campaign Detected in Gulf Energy Sector",
+    "details": "Created article in status: Published",
+    "id": "log-1795413282336-290",
+    "timestamp": "2026-11-23T05:54:42.336Z"
+  },
+  {
+    "adminId": "usr-admin-01",
+    "adminEmail": "admin@menacyberwire.com",
+    "adminName": "Senior Cyber Desk Editor",
+    "action": "AUTH_LOGIN_SUCCESS",
+    "targetType": "AUTH",
+    "details": "Successful login as SUPER_ADMIN",
+    "ipAddress": "::1",
+    "id": "log-1795412939366-762",
+    "timestamp": "2026-11-23T05:48:59.366Z"
+  },
+  {
+    "adminId": "usr-admin-01",
+    "adminEmail": "admin@menacyberwire.com",
+    "adminName": "Senior Cyber Desk Editor",
+    "action": "AUTH_LOGOUT",
+    "targetType": "AUTH",
+    "details": "Admin logged out.",
+    "id": "log-1795412932870-340",
+    "timestamp": "2026-11-23T05:48:52.870Z"
+  },
+  {
+    "adminId": "usr-admin-01",
+    "adminEmail": "admin@menacyberwire.com",
+    "adminName": "Senior Cyber Desk Editor",
+    "action": "AUTH_LOGIN_SUCCESS",
+    "targetType": "AUTH",
+    "details": "Successful login as SUPER_ADMIN",
+    "ipAddress": "::1",
+    "id": "log-1795348539987-228",
+    "timestamp": "2026-11-22T11:55:39.987Z"
+  },
+  {
+    "adminId": "usr-admin-01",
+    "adminEmail": "admin@menacyberwire.com",
+    "adminName": "Senior Cyber Desk Editor",
+    "action": "AUTH_LOGIN_SUCCESS",
+    "targetType": "AUTH",
+    "details": "Successful login as SUPER_ADMIN",
+    "ipAddress": "::1",
+    "id": "log-1795348368467-7",
+    "timestamp": "2026-11-22T11:52:48.467Z"
+  },
+  {
+    "id": "log-init-01",
+    "adminId": "usr-admin-01",
+    "adminEmail": "admin@menacyberwire.com",
+    "adminName": "Senior Cyber Desk Editor",
+    "action": "SYSTEM_INITIALIZE",
+    "targetType": "CMS",
+    "targetTitle": "MENA Cyber Wire CMS Initialized",
+    "details": "Initialized secure database, regional desks, threat actors, and default configurations.",
+    "timestamp": "2026-11-22T11:52:48.466Z"
+  }
+]
