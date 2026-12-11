@@ -138,7 +138,10 @@ export function createCentralCmsNews(options: CentralCmsNewsOptions): CentralCms
     site: CENTRAL_CMS_SITE,
     fetchImpl: options.fetchImpl,
     log: options.log,
-    fetchInit: { next: { revalidate: 60 } },
+    // Not Next's data cache: every page that reads the CMS renders per request (force-dynamic),
+    // and on Next 14 a failed background refresh of a cached fetch (CMS down) hangs that page.
+    // The client already keeps answers for 60 s and serves the last good ones for an hour.
+    fetchInit: { cache: "no-store" },
   });
   return {
     enabled: client.enabled,

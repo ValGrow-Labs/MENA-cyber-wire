@@ -245,7 +245,11 @@ test("getArticles reads this site's published articles and maps them", async () 
   const list = await news.getArticles();
   assert.equal(seen.length, 1);
   assert.equal(seen[0].url, "http://cms.test/api/public/articles?website=mena-cyberwire&limit=50");
-  assert.deepEqual(seen[0].init.next, { revalidate: 60 });
+  // Every page that reads the CMS here renders on each request (force-dynamic). On Next 14, a
+  // fetch kept in Next's data cache is refreshed while that page streams, and a refresh that
+  // fails (CMS down) left the page hanging. The client keeps its own 60 s copy instead.
+  assert.equal(seen[0].init.cache, "no-store");
+  assert.equal(seen[0].init.next, undefined);
 
   assert.equal(list.length, 1);
   const [a] = list;
