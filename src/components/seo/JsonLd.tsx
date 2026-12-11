@@ -17,8 +17,8 @@ interface OrganizationSchemaProps {
 
 export function OrganizationJsonLd({
   name = "MENA Cyber Wire",
-  url = "https://mena-cyber-wire.vercel.app",
-  logoUrl = "https://mena-cyber-wire.vercel.app/logo.png",
+  url = "https://menacyberwire.com",
+  logoUrl = "https://menacyberwire.com/logo.png",
   description = "Regional Cyber Intelligence. Real-time Awareness. Independent reporting on attacks, vulnerabilities, and policy across the Middle East & North Africa.",
   socialLinks = [
     "https://twitter.com/menacyberwire",
@@ -66,7 +66,7 @@ interface WebSiteSchemaProps {
 
 export function WebSiteJsonLd({
   name = "MENA Cyber Wire",
-  url = "https://mena-cyber-wire.vercel.app",
+  url = "https://menacyberwire.com",
   description = "Middle East and North Africa Cybersecurity News and Threat Intelligence",
 }: WebSiteSchemaProps) {
   const schema = {
@@ -118,7 +118,7 @@ export function NewsArticleJsonLd({
   imageUrl,
   authorName = "MENA Cyber Wire Intelligence Desk",
   publisherName = "MENA Cyber Wire",
-  publisherLogoUrl = "https://mena-cyber-wire.vercel.app/logo.png",
+  publisherLogoUrl = "https://menacyberwire.com/logo.png",
   articleSection = "Cybersecurity",
   keywords = [],
   country,

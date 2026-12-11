@@ -52,7 +52,7 @@ const testArticle = {
   region: "Gulf",
   tags: ["Audit", "ZeroDay", "GCC"],
   sourceName: "MENA Cyber Wire Intelligence Desk",
-  sourceUrl: "https://mena-cyber-wire.vercel.app",
+  sourceUrl: "https://menacyberwire.com",
   author: "Senior Cyber Desk Editor",
   publishedAt: new Date().toISOString(),
   updatedAt: new Date().toISOString(),
